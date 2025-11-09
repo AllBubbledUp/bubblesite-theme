@@ -1,0 +1,33 @@
+{{ define "main" }}
+  <style>
+    main {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: .5em;
+    }
+
+    .sidebar {
+      min-width: 12.5em;
+    }
+
+    .sidebar * {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (width <= 600px) {
+      main {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+    }
+  </style>
+  <div class="sidebar">
+    {{ partial "sidebar.html" . }}
+  </div>
+  <div class="content">
+    <div class="card">
+      {{ .Content }}
+    </div>
+  </div>
+{{ end }}

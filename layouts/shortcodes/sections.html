@@ -1,0 +1,41 @@
+<style>
+    .sections {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1em;
+    }
+
+    .sections>a {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        flex: 1 1 0px;
+    }
+
+    .sections>a>i {
+        font-size: xx-large;
+        margin-bottom: .2em;
+    }
+
+    .sections>a:hover {
+        text-decoration: none;
+    }
+</style>
+<div class="sections">
+    {{ range .Page.Pages.ByWeight }}
+        {{if not .Params.hidden}}
+            {{$isActive := or (and (eq .FirstSection page.FirstSection) (not (eq .FirstSection site.Home))) (.Eq page)}}
+            {{$icon := and (not .Params.hideIcon) .Params.faicon}}
+            <a href="{{ .RelPermalink }}">
+                {{with $icon}}
+                <i class="fa-solid {{.}}"></i>
+                {{else}}
+                <i class="fa-solid fa-circle-question"></i>
+                {{end}}
+                {{ .LinkTitle }}
+            </a>
+        {{end}}
+    {{ end }}
+</div>

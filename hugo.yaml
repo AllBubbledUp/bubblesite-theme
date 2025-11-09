@@ -1,0 +1,10 @@
+baseURL: 'https://example.org/'
+languageCode: 'en-us'
+title: "My Awesome Bubblesite"
+
+# params:
+#   banner:
+#     location: "/imgs/header-image.png"
+#     creator: "ImageArtist"
+#     creatorlink: "https://example.com"
+#     bannerlink: "https://example.com/art"

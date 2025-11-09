@@ -1,0 +1,79 @@
+<style>
+    .image-carousel {
+
+        
+        position: relative;
+        /* width: 100%; */
+    }
+    
+    .image-carousel .imgs {
+        display: flex;
+        overflow-x: scroll;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        gap: 1em;
+        scrollbar-width: none;
+    }
+
+    .image-carousel .imgs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .image-carousel .imgs>:first-child {
+        margin-left: 50%;
+    }
+
+    .image-carousel .imgs>:last-child {
+        margin-right: 50%;
+    }
+    
+    .image-carousel .previous, .image-carousel .next {
+        position: absolute;
+        top:calc(50% - (5em/2));
+        width: 2.5em;
+        height: 2.5em;
+        z-index: 10;
+    }
+    
+    .image-carousel .previous {
+        left: .5em;
+    }
+
+    .image-carousel .next {
+        right: .5em;
+    }
+    
+    .image-carousel img {
+        max-width: unset;
+        scroll-snap-align: center;
+    }
+
+    .image-carousel div {
+        position: relative;
+    }
+
+    .image-carousel span {
+        color: light-dark(var(--light-fg), var(--dark-fg));
+        text-decoration: none;
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-top: .5em;
+    }
+</style>
+{{$useLabel := .Get "label"}}
+<div class="image-carousel">
+    <!-- <button class="previous" onclick="sib = this.nextSibling.nextSibling;console.log(sib);sib.scroll(sib.scrollLeft-(sib.scrollWidth/sib.children.length))">◀</button> -->
+    <div class="imgs">
+        {{ $matches := findRESubmatch `!\[(.*)\]\((.*)\)` .Inner }}
+        {{ range $matches }}
+            <div>
+                <img src="{{ index . 2 }}" alt="{{ index . 1 }}" title="{{ index . 1 }}">
+                {{if eq $useLabel "true"}}
+                <span>{{ index . 1 }}</span>
+                {{end}}
+            </div>
+        {{ end }}
+    </div>
+    <!-- <button class="next">▶</button> -->
+</div>

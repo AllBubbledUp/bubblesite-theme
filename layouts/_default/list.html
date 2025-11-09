@@ -1,0 +1,130 @@
+{{ define "main" }}
+  <style>
+    .list-item > :first-child {
+      margin-top: 0;
+    }
+    .list-item {
+      display: grid;
+      grid: auto auto / 10em auto ;
+      align-items: center;
+      gap: 0 1em;
+    }
+
+    .list-item .icon img {
+      width: 10em;
+      display: block;
+      image-rendering: pixelated;
+      filter: drop-shadow(5px 5px 5px #0005);
+    }
+    
+    .list-item .icon a img {
+      transition: .2s;
+      scale: 1;
+    }
+
+    .list-item .icon a:hover img {
+      scale: 1.1;
+    }    
+
+    .list-item .content h1 {
+      margin: 0;
+      font-size: 1.5em;
+    }
+
+    .list-item .content p {
+      font-style: italic;
+      margin: 0;
+    }
+
+    .list-item .table {
+      grid-column: span 2;
+    }
+    
+    table {
+      margin-top: .5em;
+    }
+
+    td:first-of-type {
+      font-weight: bold;
+      padding-right: 10px;
+    }
+  </style>
+
+  <script>
+    isWindowMobile = window.innerWidth <= 600
+
+    function updateTables(tables) {
+      tables.forEach(function (element) {
+        if (isWindowMobile) {
+          console.log(element.parentNode)
+          element.parentNode.parentNode.appendChild(element)
+        } else {
+          console.log(element.previousElementSibling)
+          element.previousElementSibling.appendChild(element)
+        }
+      })
+    }
+    
+    document.addEventListener("DOMContentLoaded", () => {
+      if (isWindowMobile) {
+        updateTables(document.querySelectorAll(".table"))
+      }
+    })
+
+    window.onresize = function () {
+      hasChanged = false
+      if (isWindowMobile && window.innerWidth > 600) {isWindowMobile = false; hasChanged = true}
+      else if (!isWindowMobile && window.innerWidth <= 600) {isWindowMobile = true; hasChanged = true}
+      if (hasChanged) {
+        updateTables(document.querySelectorAll(".table"))
+      }
+    }
+  </script>
+
+  <div class="card">
+    <nav aria-label="breadcrumb" class="breadcrumb">
+      <ol>
+        {{ range .Ancestors.Reverse }}
+          <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{ end }}
+        <li class="active">{{ .LinkTitle }}</li>
+      </ol>
+    </nav>
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </div>
+  {{if gt .Pages.Len 0}}
+    {{ range .Pages.ByDate.Reverse }}
+    <div class="card list-item">
+      <div class="icon">
+        {{ if .Resources.Get "icon.png" }}
+        <a href="{{ .RelPermalink }}"><img src="{{ (.Resources.Get `icon.png`).RelPermalink }}" {{with .Params.iconalt}}alt="{{ . }}"{{end}}></a>
+        {{else}}
+        <a href="{{ .RelPermalink }}"><img src="/imgs/generic-icon.png"></a>
+        {{end}}
+      </div>
+      <div class="content">
+        <h1><a href="{{ .RelPermalink }}">{{ .LinkTitle }}{{if .IsNode}}/{{end}}</a>{{if .Draft}} <i class="fa-solid fa-pen-to-square" title="Is a draft!" style="color: red;"></i>{{end}}</h1>
+        <p>{{ .Summary }}</p>
+        {{if .Params.table}}
+        <div class="table">
+          <table>
+            {{range .Params.table}}
+            <tr>
+              <td>{{index . "key" | page.RenderString }}</td>
+              <td>{{index . "value" | page.RenderString }}</td>
+            </tr>
+            {{end}}
+          </table>
+        </div>
+        {{end}}
+      </div>
+    </div>
+    {{ end }}
+  {{else}}
+    <div class="card">
+      <h2>No pages!</h2>
+      <p>Sorry, this list doesn't have any pages.</p>
+    </div>
+  {{end}}
+{{ end }}

@@ -1,0 +1,22 @@
+{{ define "main" }}
+  <div class="card">
+    <nav aria-label="breadcrumb" class="breadcrumb">
+      <ol>
+        {{ range .Ancestors.Reverse }}
+          <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{ end }}
+        <li class="active">{{ .LinkTitle }}</li>
+      </ol>
+    </nav>
+    <h1>{{ .Title }}</h1>
+    
+    {{ if and .Date .Params.showDate }}
+      {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
+      {{ $dateHuman := .Date | time.Format ":date_long" }}
+      <time datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
+    {{ end }}
+  
+    {{ .Content }}
+    {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+  </div>
+{{ end }}

@@ -1,0 +1,71 @@
+{{ $hasAttribution := or site.Params.banner.creator site.Params.banner.creatorlink}}
+{{/* === DESKTOP MENU ======================================= */}}
+<div class="navbar">
+    <div class="tabs">
+        <a href="/" {{ if eq . site.Home }} class="active"{{ end }}><i class="fa-solid {{ with and (not site.Home.Params.hideIcon) site.Home.Params.faicon}}{{.}}{{else}}fa-home{{end}}"></i></a>
+        {{ range site.Home.Pages.ByWeight }}
+            {{if not .Params.hidden}}
+                {{$isActive := or (and (eq .FirstSection page.FirstSection) (not (eq .FirstSection site.Home))) (.Eq page)}}
+                {{$icon := and (not .Params.hideIcon) .Params.faicon}}
+                <a href="{{ .RelPermalink }}"{{if $isActive}}class="active"{{end}}>{{with $icon}}<i class="fa-solid {{.}}"></i> {{end}}{{ .LinkTitle }}</a>
+            {{end}}
+        {{ end }}
+    </div>
+    {{ with or .Params.banner site.Params.banner }}
+    {{ $hasAttribution := or .creator .creatorlink}}
+    <div class="banner">
+        {{ if or $hasAttribution .bannerlink }}
+        <div class="bottom-bar">
+            {{if .creator}}<span class="attribution">Banner art by {{ if .creatorlink }}
+                <a href="{{ .creatorlink }}" target="_blank">{{ .creator }}</a>
+            {{ else }}
+                {{ .creator }}
+            {{ end }}</span>{{end}}
+            {{if .bannerlink}}<a href="{{ .bannerlink }}" class="externalbutton" target="_blank"><i class="fa-solid fa-up-right-from-square"></i></a>{{end}}
+        </div>
+        {{ end }}
+    </div>
+    {{ end }}
+</div>
+{{/* === MOBILE MENU ======================================== */}}
+<script>
+    function showMenu(state) {
+        document.getElementById("mobile-menu-container").style.right = state && "0vw" || "100vw";
+    }
+</script>
+<div class="mobile-menu">
+    <div class="header">
+        <a onclick="showMenu(true)" class="button"><i class="fa-solid fa-bars"></i></a>
+        <span>{{ if .Parent }}<a href="{{ .Parent.RelPermalink }}">..</a> / {{ end }}{{ page.Title }}</span>
+    </div>
+    <div class="menu-container" id="mobile-menu-container">
+        <div class="menu">
+            <div class="button-container">
+                <a onclick="showMenu(false)" class="button"><i class="fa-solid fa-close"></i></a>
+                <a href="/">{{ site.Title }}</a>
+                {{ if $hasAttribution }}
+                <div class="bottom-bar">
+                    <span class="attribution">Banner art by <a href="{{ site.Params.banner.creatorlink }}" target="_blank">{{ site.Params.banner.creator }}</a></span>
+                </div>
+                {{ end }}
+            </div>
+            <ul>
+                {{ range site.Home.Pages.ByWeight }}
+                    {{if not .Params.hidden}}
+                        {{$isActive := or (and (eq .FirstSection page.FirstSection) (not (eq .FirstSection site.Home))) (.Eq page)}}
+                        {{$icon := and (not .Params.hideIcon) .Params.faicon}}
+                        <li><a href="{{ .RelPermalink }}"{{if $isActive}} class="active"{{end}}>{{with $icon}}<i class="fa-solid {{.}}"></i> {{end}}{{ .LinkTitle }}</a></li>
+                    {{end}}
+                {{ end }}
+            </ul>
+        </div>
+        <div class="gutter" onclick="showMenu(false)"></div>
+    </div>
+</div>
+
+<!--
+{{ range .Pages }}
+    <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+    {{ .Summary }}
+  {{ end }}
+-->

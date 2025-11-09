@@ -1,0 +1,22 @@
+{{- with resources.Get "css/main.css" }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{/*
+    {{- if eq hugo.Environment "development" }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{- else }}
+      {{- with . | minify | fingerprint }}
+        <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+      {{- end }}
+    {{- end }}
+  */}}
+{{- end }}
+{{ with resources.Get "css/custom.css" }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
+{{/* Set the banner location because I can't do so within the real css file. */}}
+<style>
+  :root {    
+    --banner-location: url("{{if eq (.Param "banner.location") (site.Param "banner.location")}}{{site.Param "banner.location"}}{{else}}{{(.Resources.Get (.Param "banner.location")).RelPermalink}}{{end}}");
+    --site-banner-location: url("{{site.Param "banner.location"}}");
+  }
+</style>

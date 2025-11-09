@@ -1,0 +1,44 @@
+<style>
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+}
+
+.image-gallery a {
+    display: block;
+    transition: .1s;
+    margin: 0;
+    box-shadow: 5px 5px 5px #0003;
+}
+
+.image-gallery a:hover {
+    scale: 1.1;
+    z-index: 2;
+}
+
+.image-gallery img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    margin: 0;
+    width: 100%;
+}
+
+@media (width <= 600px) {
+    .image-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+
+<div class="image-gallery">
+    {{ $page := .Page}}
+    {{ $matches := findRESubmatch `!\[(.*?)\]\((.*?)\)(\]\((.*)\))?` .Inner }}
+    {{ range $matches }}
+        {{ $image := or ($page.Resources.Get (index . 2)) (resources.Get (index . 2)) (resources.Get "/imgs/generic-icon.png") }}
+        {{ if $image }}
+            <a href="{{ or (index . 4) (index . 2) }}" target="_blank"><img src="{{ ($image.Resize "512x").RelPermalink }}" alt="{{ index . 1 }}" title="{{ index . 1 }}"></a>
+        {{ end }}
+    {{ end }}
+</div>

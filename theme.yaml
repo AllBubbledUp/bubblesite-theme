@@ -1,0 +1,10 @@
+name: 'Bubblesite'
+license: 'MIT'
+licenselink: 'https://github.com/AllBubbledUp/bubblesite-theme/LICENSE'
+description: 'weird, janky hugo theme i use for my site :33'
+
+homepage: 'https://github.com/AllBubbledUp/bubblesite-theme'
+
+authors:
+  - name: 'Bubbles'
+    homepage: 'https://all.bubbledup.club'

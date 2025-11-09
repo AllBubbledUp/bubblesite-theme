@@ -1,0 +1,29 @@
+<style>
+    .note {
+        background-color: light-dark(#fff2cc, #4f4033);
+        border-left: .25em solid light-dark(#f1c232, #b37b41);
+        border-radius: 0 .5em .5em 0;
+        padding: 1em;
+    }
+
+    .note :first-child {
+        margin-top: 0;
+    }
+
+    .note :last-child {
+        margin-bottom: 0;
+    }
+
+    .note h1 {
+        font-size: large;
+        margin-bottom: 0;
+    }
+
+    .note h1 + * {
+        margin-top: 0;
+    }
+</style>
+<div class="note">
+    <h1 style="text-transform: capitalize;">{{or (.Get "label") (.Get 0) "Note"}}</h1>
+    {{ .Inner | .Page.RenderString }}
+</div>
